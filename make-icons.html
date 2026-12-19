@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ساخت آیکن کوروش آریا</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-family: Tahoma, Arial, sans-serif;
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    main {
+      max-width: 420px;
+      margin: auto;
+    }
+
+    h1 { font-size: 24px; }
+
+    canvas {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 24px auto;
+      border-radius: 24px;
+    }
+
+    a {
+      display: block;
+      margin: 16px 0;
+      padding: 15px;
+      border-radius: 14px;
+      background: #fbbf24;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    p { color: #cbd5e1; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>آیکن کوروش آریا</h1>
+    <p>هر دو تصویر را با دکمه‌های زیر دانلود کن.</p>
+
+    <div id="preview" aria-hidden="true"></div>
+
+    <a id="download-192" download="icon-192.png">
+      دانلود آیکن ۱۹۲
+    </a>
+
+    <a id="download-512" download="icon-512.png">
+      دانلود آیکن ۵۱۲
+    </a>
+
+    <p>این صفحه فقط ابزار ساخت آیکن است، نه صفحهٔ اصلی اپ.</p>
+  </main>
+
+  <script>
+    function createIcon(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold " + Math.round(size * 0.5) +
+                 "px Tahoma, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+      ctx.fillText("ک", size / 2, size * 0.53);
+
+      return canvas;
+    }
+
+    for (const size of [192, 512]) {
+      const icon = createIcon(size);
+
+      document.getElementById("download-" + size).href =
+        icon.toDataURL("image/png");
+
+      if (size === 512) {
+        document.getElementById("preview").appendChild(icon);
+      }
+    }
+  </script>
+</body>
+</html>
