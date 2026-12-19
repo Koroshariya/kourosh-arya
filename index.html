@@ -1,284 +1,165 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17364b">
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
 <title>کوروش آریا</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #eef2f5;
-      color: #17232d;
-      font-family: Tahoma, Arial, sans-serif;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 760px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
-      border-bottom: 1px solid #e8edf1;
-    }
-
-    .logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #17364b, #c39a50);
-      color: white;
-      font-weight: bold;
-      font-size: 16px;
-    }
-
-    .brand {
-      flex: 1;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .brand p {
-      margin: 5px 0 0;
-      color: #6c7882;
-      font-size: 12px;
-    }
-
-    .badge {
-      padding: 7px 9px;
-      border-radius: 20px;
-      background: #f4f0e7;
-      color: #765b24;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    main {
-      flex: 1;
-      padding: 18px 16px;
-    }
-
-    .intro {
-      padding: 19px;
-      border: 1px solid #e9edf0;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #f5f8fa, #f7f2e8);
-    }
-
-    .tag {
-      color: #765b24;
-      font-size: 12px;
-    }
-
-    .intro h2 {
-      margin: 12px 0 8px;
-      font-size: 20px;
-    }
-
-    .intro p {
-      margin: 0;
-      color: #5f6c76;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    .panel {
-      margin-top: 16px;
-      padding: 15px;
-      border: 1px solid #e9edf0;
-      border-radius: 16px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    select,
-    textarea {
-      width: 100%;
-      border: 1px solid #dce3e8;
-      border-radius: 12px;
-      padding: 12px;
-      background: white;
-      color: #17232d;
-      font: inherit;
-      font-size: 14px;
-    }
-
-    #messages {
-      margin-top: 16px;
-    }
-
-    .msg {
-      display: flex;
-      margin: 12px 0;
-    }
-
-    .msg.user {
-      justify-content: flex-start;
-    }
-
-    .msg.assistant {
-      justify-content: flex-end;
-    }
-
-    .bubble {
-      max-width: 90%;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: #f0f3f6;
-      font-size: 14px;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-
-    .msg.user .bubble {
-      background: #eaf3fb;
-    }
-
-    form {
-      padding: 13px 16px;
-      padding-bottom: calc(13px + env(safe-area-inset-bottom));
-      border-top: 1px solid #e8edf1;
-      background: white;
-    }
-
-    textarea {
-      min-height: 72px;
-      resize: vertical;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 9px;
-      padding: 12px;
-      border: 0;
-      border-radius: 12px;
-      background: #17364b;
-      color: white;
-      font: inherit;
-      font-weight: bold;
-    }
-
-    .note {
-      margin: 9px 0 0;
-      color: #77828a;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#f1f5f9;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+main{max-width:620px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding:16px 14px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.logo{width:52px;height:52px;border-radius:16px;background:#fbbf24;color:#0f172a;display:grid;place-items:center;font-size:28px;font-weight:bold}
+h1{margin:0;font-size:22px}
+.subtitle{margin:0;color:#cbd5e1;font-size:13px}
+#chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;font-size:15px}
+.user{align-self:flex-start;background:#1d4ed8;color:#fff;border-bottom-right-radius:4px}
+.bot{align-self:flex-end;background:#1e293b;border:1px solid #475569;border-bottom-left-radius:4px}
+.err{align-self:flex-end;background:#7f1d1d;color:#fecaca}
+.loading{color:#94a3b8}
+details{background:#1e293b;border:1px solid #475569;border-radius:16px;padding:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:bold}
+.field{margin:10px 0}
+.field label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:4px}
+.field input{width:100%;padding:10px;border:1px solid #64748b;border-radius:12px;background:#0f172a;color:#f1f5f9;font:inherit}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+button{padding:11px;border:none;border-radius:12px;background:#334155;color:#e2e8f0;font:inherit}
+button.primary{background:#fbbf24;color:#0f172a;font-weight:bold}
+button:disabled{opacity:.5}
+#composer{display:flex;gap:8px;align-items:flex-end;padding-top:8px}
+#text{flex:1;min-height:48px;max-height:140px;padding:12px;border:1px solid #64748b;border-radius:14px;background:#1e293b;color:#f1f5f9;font:inherit;resize:none}
+.note{color:#94a3b8;font-size:12px;text-align:center;margin:10px 0 0}
+</style>
 </head>
-
 <body>
-  <div class="app">
-    <header>
-      <div class="logo">ک‌آ</div>
-      <div class="brand">
-        <h1>کوروش آریا</h1>
-        <p>هم‌فکر، راهنما و آموزگار تو</p>
-      </div>
-      <div class="badge">نسخهٔ اولیه</div>
-    </header>
+<main>
+<header>
+<div class="logo">ک</div>
+<div><h1>کوروش آریا</h1><p class="subtitle">دستیار شخصی فارسی‌زبان</p></div>
+</header>
 
-    <main>
-      <section class="intro">
-        <div class="tag">دستیار شخصی تو</div>
-        <h2>سلام، من کوروش آریا هستم.</h2>
-        <p>
-          این صفحه، طرح اولیهٔ اپ ماست. در مرحله‌های بعد، قابلیت مشاوره،
-          یادگیری و پاسخ‌گویی هوش مصنوعی را به آن اضافه می‌کنیم.
-        </p>
-      </section>
+<details>
+<summary>⚙️ تنظیمات اتصال</summary>
+<p id="keystatus" style="font-size:13px;color:#cbd5e1;margin:8px 0">کلید ذخیره نشده است.</p>
+<div class="field">
+<label for="apikey">کلید API (فقط روی همین گوشی ذخیره می‌شود)</label>
+<input type="password" id="apikey" placeholder="کلید را اینجا جای‌گذاری کن">
+</div>
+<div class="field">
+<label for="model">نام مدل</label>
+<input type="text" id="model" value="glm-4.7-flash">
+</div>
+<div class="row">
+<button class="primary" id="savebtn" type="button">ذخیره تنظیمات</button>
+<button id="clearbtn" type="button">پاک کردن کلید</button>
+</div>
+</details>
 
-      <section class="panel">
-        <label for="role">دوست داری از چه دیدگاهی کمکت کنم؟</label>
-        <select id="role">
-          <option>راهنمای شخصی</option>
-          <option>آموزگار</option>
-          <option>مشاور تصمیم‌گیری</option>
-          <option>پژوهشگر</option>
-          <option>منتقد منصف</option>
-        </select>
-      </section>
+<div id="chat" aria-live="polite"></div>
 
-      <div id="messages" aria-live="polite">
-        <div class="msg assistant">
-          <div class="bubble">
-            این نسخه هنوز به هوش مصنوعی وصل نشده است؛ فعلاً داریم ظاهر اپ را می‌سازیم.
-          </div>
-        </div>
-      </div>
-    </main>
+<div id="composer">
+<textarea id="text" rows="2" placeholder="پیامت را بنویس…"></textarea>
+<button class="primary" id="send" type="button">ارسال</button>
+</div>
 
-    <form id="chatForm">
-      <textarea
-        id="message"
-        maxlength="1000"
-        placeholder="پیامت را اینجا بنویس..."
-      ></textarea>
-      <button type="submit">ارسال</button>
-      <p class="note">
-        پیام‌ها در این نسخه به هوش مصنوعی فرستاده نمی‌شوند.
-      </p>
-    </form>
-  </div>
+<p class="note">پیام‌ها برای پاسخ‌گویی به سرورهای Z.ai فرستاده می‌شوند؛ فعلاً اطلاعات خیلی حساس نفرست.</p>
+</main>
 
-  <script>
-    const form = document.getElementById("chatForm");
-    const input = document.getElementById("message");
-    const messages = document.getElementById("messages");
-
-    function addBubble(type, text) {
-      const row = document.createElement("div");
-      row.className = "msg " + type;
-
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
-      bubble.textContent = text;
-
-      row.appendChild(bubble);
-      messages.appendChild(row);
-    }
-
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const text = input.value.trim();
-      if (!text) return;
-
-      addBubble("user", text);
-      addBubble(
-        "assistant",
-        "این نسخه هنوز به هوش مصنوعی متصل نیست. اتصال پاسخ‌گویی را در مرحلهٔ بعد اضافه می‌کنیم."
-      );
-
-      input.value = "";
-    });
-  </script>
+<script>
+const API_URL="https://api.z.ai/api/paas/v4/chat/completions";
+const SYSTEM=`تو «کوروش آریا» هستی؛ دستیار شخصی فارسی‌زبان کاربر.
+همیشه به فارسی روان و طبیعی پاسخ بده.
+صمیمی، روشن و واقع‌بین باش؛ صرفاً تأییدکنندهٔ حرف‌های کاربر نباش.
+اگر اشتباه یا گزینهٔ بهتری می‌بینی، با دلیل و محترمانه بگو.
+بین واقعیت، برداشت و حدس فرق بگذار؛ اگر چیزی را نمی‌دانی صریح بگو.
+در مشاوره، گزینه‌ها و ریسک‌ها را روشن کن ولی تصمیم را با کاربر بگذار.
+در آموزش، از سطح کاربر شروع کن و مثال و تمرین بده.
+پاسخ‌ها منظم و بی‌حاشیه باشد.`;
+const chat=document.getElementById("chat");
+const text=document.getElementById("text");
+const send=document.getElementById("send");
+let history=[];
+try{history=JSON.parse(localStorage.getItem("kourosh_history")||"[]")||[];}catch(e){history=[];}
+function saveHistory(){localStorage.setItem("kourosh_history",JSON.stringify(history.slice(-50)));}
+function addMsg(role,content,cls){
+const d=document.createElement("div");
+d.className="msg "+(cls||role);
+d.textContent=content;
+chat.appendChild(d);
+chat.scrollTop=chat.scrollHeight;
+return d;
+}
+function keyStatus(){
+const k=localStorage.getItem("kourosh_apikey");
+document.getElementById("keystatus").textContent=k?("کلید ذخیره شده: ••••"+k.slice(-4)):"کلید ذخیره نشده است.";
+}
+document.getElementById("savebtn").onclick=()=>{
+const v=document.getElementById("apikey").value.trim();
+if(v)localStorage.setItem("kourosh_apikey",v);
+localStorage.setItem("kourosh_model",document.getElementById("model").value.trim()||"glm-4.7-flash");
+document.getElementById("apikey").value="";
+keyStatus();
+alert("تنظیمات ذخیره شد.");
+};
+document.getElementById("clearbtn").onclick=()=>{
+localStorage.removeItem("kourosh_apikey");
+keyStatus();
+};
+if(!localStorage.getItem("kourosh_model"))document.getElementById("model").value="glm-4.7-flash";
+keyStatus();
+if(history.length===0){
+addMsg("bot","سلام! من کوروش آریا هستم، دستیار شخصی تو.\nبرای شروع، کلید API را در «تنظیمات اتصال» ذخیره کن و بعد اولین پیامت را بنویس.");
+}else{
+history.forEach(m=>addMsg(m.role==="user"?"user":"bot",m.content));
+}
+async function callAPI(){
+const key=localStorage.getItem("kourosh_apikey");
+if(!key){addMsg("err","اول کلید API را در «تنظیمات اتصال» ذخیره کن.");return;}
+const content=text.value.trim();
+if(!content)return;
+text.value="";
+addMsg("user",content);
+history.push({role:"user",content});saveHistory();
+send.disabled=true;
+const loading=addMsg("bot","در حال نوشتن…","bot loading");
+try{
+const res=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+body:JSON.stringify({
+model:localStorage.getItem("kourosh_model")||"glm-4.7-flash",
+messages:[{role:"system",content:SYSTEM},...history.slice(-16)],
+temperature:0.7
+})
+});
+if(!res.ok){
+let t="";
+try{const j=await res.json();t=(j.error&&j.error.message)||JSON.stringify(j);}catch(e){t=await res.text();}
+let hint="";
+if(res.status===401)hint="کلید نامعتبر است.";
+else if(res.status===429)hint="محدودیت مصرف؛ کمی بعد دوباره امتحان کن.";
+throw new Error("کد "+res.status+": "+t+" "+hint);
+}
+const data=await res.json();
+const reply=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"(پاسخی دریافت نشد)";
+loading.textContent=reply;
+loading.className="msg bot";
+history.push({role:"assistant",content:reply});saveHistory();
+}catch(e){
+loading.className="msg err";
+loading.textContent="خطا: "+e.message+"\nاگر خطای شبکه است، ممکن است مرورگر اتصال مستقیم را نپذیرد؛ این پیام را برای من بفرست.";
+}
+send.disabled=false;
+}
+send.onclick=callAPI;
+text.addEventListener("keydown",e=>{
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();callAPI();}
+});
+</script>
 </body>
 </html>
