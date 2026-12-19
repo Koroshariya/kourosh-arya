@@ -26,6 +26,8 @@ summary{cursor:pointer;font-weight:bold}
 .field{margin:10px 0}
 .field label{display:block;font-size:13px;color:#cbd5e1;margin-bottom:4px}
 .field input{width:100%;padding:10px;border:1px solid #64748b;border-radius:12px;background:#0f172a;color:#f1f5f9;font:inherit}
+.hint{font-size:12px;color:#94a3b8;margin:6px 0}
+.hint code{color:#e2e8f0;direction:ltr;unicode-bidi:embed}
 .row{display:flex;gap:8px}
 .row button{flex:1}
 button{padding:11px;border:none;border-radius:12px;background:#334155;color:#e2e8f0;font:inherit}
@@ -48,12 +50,17 @@ button:disabled{opacity:.5}
 <p id="keystatus" style="font-size:13px;color:#cbd5e1;margin:8px 0">کلید ذخیره نشده است.</p>
 <div class="field">
 <label for="apikey">کلید API (فقط روی همین گوشی ذخیره می‌شود)</label>
-<input type="password" id="apikey" placeholder="کلید را اینجا جای‌گذاری کن">
+<input type="password" id="apikey" placeholder="برای تغییر، کلید جدید را اینجا بگذار">
 </div>
 <div class="field">
 <label for="model">نام مدل</label>
-<input type="text" id="model" value="glm-4.7-flash">
+<input type="text" id="model">
 </div>
+<div class="field">
+<label for="proxy">آدرس واسطهٔ ارسال (خالی = اتصال مستقیم)</label>
+<input type="text" id="proxy" dir="ltr">
+</div>
+<p class="hint">اگر واسطهٔ پیش‌فرض جواب نداد، در کادر بالا این را بگذار:<br><code>https://test.cors.workers.dev/?</code></p>
 <div class="row">
 <button class="primary" id="savebtn" type="button">ذخیره تنظیمات</button>
 <button id="clearbtn" type="button">پاک کردن کلید</button>
@@ -67,11 +74,12 @@ button:disabled{opacity:.5}
 <button class="primary" id="send" type="button">ارسال</button>
 </div>
 
-<p class="note">پیام‌ها برای پاسخ‌گویی به سرورهای Z.ai فرستاده می‌شوند؛ فعلاً اطلاعات خیلی حساس نفرست.</p>
+<p class="note">پیام‌ها برای پاسخ‌گویی به سرورهای Z.ai و واسطهٔ ارسال فرستاده می‌شوند؛ فعلاً اطلاعات خیلی حساس نفرست.</p>
 </main>
 
 <script>
 const API_URL="https://api.z.ai/api/paas/v4/chat/completions";
+const DEFAULT_PROXY="https://corsproxy.io/?url=";
 const SYSTEM=`تو «کوروش آریا» هستی؛ دستیار شخصی فارسی‌زبان کاربر.
 همیشه به فارسی روان و طبیعی پاسخ بده.
 صمیمی، روشن و واقع‌بین باش؛ صرفاً تأییدکنندهٔ حرف‌های کاربر نباش.
@@ -102,6 +110,7 @@ document.getElementById("savebtn").onclick=()=>{
 const v=document.getElementById("apikey").value.trim();
 if(v)localStorage.setItem("kourosh_apikey",v);
 localStorage.setItem("kourosh_model",document.getElementById("model").value.trim()||"glm-4.7-flash");
+localStorage.setItem("kourosh_proxy",document.getElementById("proxy").value.trim());
 document.getElementById("apikey").value="";
 keyStatus();
 alert("تنظیمات ذخیره شد.");
@@ -110,12 +119,37 @@ document.getElementById("clearbtn").onclick=()=>{
 localStorage.removeItem("kourosh_apikey");
 keyStatus();
 };
-if(!localStorage.getItem("kourosh_model"))document.getElementById("model").value="glm-4.7-flash";
+document.getElementById("model").value=localStorage.getItem("kourosh_model")||"glm-4.7-flash";
+document.getElementById("proxy").value=localStorage.getItem("kourosh_proxy")!==null?localStorage.getItem("kourosh_proxy"):DEFAULT_PROXY;
 keyStatus();
 if(history.length===0){
-addMsg("bot","سلام! من کوروش آریا هستم، دستیار شخصی تو.\nبرای شروع، کلید API را در «تنظیمات اتصال» ذخیره کن و بعد اولین پیامت را بنویس.");
+addMsg("bot","سلام! من کوروش آریا هستم، دستیار شخصی تو.\nاگر کلید API را ذخیره کرده‌ای، اولین پیامت را بنویس.");
 }else{
 history.forEach(m=>addMsg(m.role==="user"?"user":"bot",m.content));
+}
+function friendlyError(status,t){
+if(status===401)return "کلید نامعتبر است. کلید را در تنظیمات دوباره ذخیره کن.";
+if(status===404)return "مدل یا آدرس پیدا نشد. در تنظیمات، نام مدل را به glm-4.5-flash تغییر بده و ذخیره کن.";
+if(status===429)return "محدودیت مصرف؛ چند دقیقه بعد دوباره امتحان کن.";
+return "کد "+status+": "+t;
+}
+async function requestChat(url,payload){
+const key=localStorage.getItem("kourosh_apikey")||"";
+const res=await fetch(url,{
+method:"POST",
+headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
+body:JSON.stringify(payload)
+});
+if(!res.ok){
+let t="";
+try{const j=await res.json();t=(j.error&&j.error.message)||JSON.stringify(j);}catch(e){t=await res.text();}
+throw new Error(friendlyError(res.status,t));
+}
+const data=await res.json();
+return (data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"(پاسخی دریافت نشد)";
+}
+function buildProxyURL(base){
+return base.endsWith("=")?base+encodeURIComponent(API_URL):base+API_URL;
 }
 async function callAPI(){
 const key=localStorage.getItem("kourosh_apikey");
@@ -127,32 +161,30 @@ addMsg("user",content);
 history.push({role:"user",content});saveHistory();
 send.disabled=true;
 const loading=addMsg("bot","در حال نوشتن…","bot loading");
-try{
-const res=await fetch(API_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
-body:JSON.stringify({
+const proxy=(localStorage.getItem("kourosh_proxy")||"").trim();
+const payload={
 model:localStorage.getItem("kourosh_model")||"glm-4.7-flash",
 messages:[{role:"system",content:SYSTEM},...history.slice(-16)],
 temperature:0.7
-})
-});
-if(!res.ok){
-let t="";
-try{const j=await res.json();t=(j.error&&j.error.message)||JSON.stringify(j);}catch(e){t=await res.text();}
-let hint="";
-if(res.status===401)hint="کلید نامعتبر است.";
-else if(res.status===429)hint="محدودیت مصرف؛ کمی بعد دوباره امتحان کن.";
-throw new Error("کد "+res.status+": "+t+" "+hint);
+};
+const targets=[];
+if(proxy)targets.push({name:"واسطه",url:buildProxyURL(proxy)});
+targets.push({name:"مستقیم",url:API_URL});
+let reply=null,lastErr=null,tried=[];
+for(const t of targets){
+tried.push(t.name);
+try{reply=await requestChat(t.url,payload);break;}
+catch(e){lastErr=e;}
 }
-const data=await res.json();
-const reply=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"(پاسخی دریافت نشد)";
+if(reply!==null){
 loading.textContent=reply;
 loading.className="msg bot";
 history.push({role:"assistant",content:reply});saveHistory();
-}catch(e){
+}else{
 loading.className="msg err";
-loading.textContent="خطا: "+e.message+"\nاگر خطای شبکه است، ممکن است مرورگر اتصال مستقیم را نپذیرد؛ این پیام را برای من بفرست.";
+let msg="ارسال ناموفق بود — مسیرهای امتحان‌شده: "+tried.join("، ")+"\n"+(lastErr?lastErr.message:"خطای ناشناخته");
+if(lastErr&&lastErr.name==="TypeError")msg+="\nهیچ مسیری باز نشد؛ در تنظیمات، واسطهٔ دیگری را امتحان کن.";
+loading.textContent=msg;
 }
 send.disabled=false;
 }
