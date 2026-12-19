@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17364b">
+  <title>کوروش آریا | دستیار شخصی</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #eef2f5;
+      color: #17232d;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e8edf1;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #17364b, #c39a50);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .brand {
+      flex: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      color: #6c7882;
+      font-size: 12px;
+    }
+
+    .badge {
+      padding: 7px 9px;
+      border-radius: 20px;
+      background: #f4f0e7;
+      color: #765b24;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    main {
+      flex: 1;
+      padding: 18px 16px;
+    }
+
+    .intro {
+      padding: 19px;
+      border: 1px solid #e9edf0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f5f8fa, #f7f2e8);
+    }
+
+    .tag {
+      color: #765b24;
+      font-size: 12px;
+    }
+
+    .intro h2 {
+      margin: 12px 0 8px;
+      font-size: 20px;
+    }
+
+    .intro p {
+      margin: 0;
+      color: #5f6c76;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .panel {
+      margin-top: 16px;
+      padding: 15px;
+      border: 1px solid #e9edf0;
+      border-radius: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #dce3e8;
+      border-radius: 12px;
+      padding: 12px;
+      background: white;
+      color: #17232d;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    #messages {
+      margin-top: 16px;
+    }
+
+    .msg {
+      display: flex;
+      margin: 12px 0;
+    }
+
+    .msg.user {
+      justify-content: flex-start;
+    }
+
+    .msg.assistant {
+      justify-content: flex-end;
+    }
+
+    .bubble {
+      max-width: 90%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f0f3f6;
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .msg.user .bubble {
+      background: #eaf3fb;
+    }
+
+    form {
+      padding: 13px 16px;
+      padding-bottom: calc(13px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e8edf1;
+      background: white;
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: #17364b;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+    }
+
+    .note {
+      margin: 9px 0 0;
+      color: #77828a;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">ک‌آ</div>
+      <div class="brand">
+        <h1>کوروش آریا</h1>
+        <p>هم‌فکر، راهنما و آموزگار تو</p>
+      </div>
+      <div class="badge">نسخهٔ اولیه</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="tag">دستیار شخصی تو</div>
+        <h2>سلام، من کوروش آریا هستم.</h2>
+        <p>
+          این صفحه، طرح اولیهٔ اپ ماست. در مرحله‌های بعد، قابلیت مشاوره،
+          یادگیری و پاسخ‌گویی هوش مصنوعی را به آن اضافه می‌کنیم.
+        </p>
+      </section>
+
+      <section class="panel">
+        <label for="role">دوست داری از چه دیدگاهی کمکت کنم؟</label>
+        <select id="role">
+          <option>راهنمای شخصی</option>
+          <option>آموزگار</option>
+          <option>مشاور تصمیم‌گیری</option>
+          <option>پژوهشگر</option>
+          <option>منتقد منصف</option>
+        </select>
+      </section>
+
+      <div id="messages" aria-live="polite">
+        <div class="msg assistant">
+          <div class="bubble">
+            این نسخه هنوز به هوش مصنوعی وصل نشده است؛ فعلاً داریم ظاهر اپ را می‌سازیم.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <form id="chatForm">
+      <textarea
+        id="message"
+        maxlength="1000"
+        placeholder="پیامت را اینجا بنویس..."
+      ></textarea>
+      <button type="submit">ارسال</button>
+      <p class="note">
+        پیام‌ها در این نسخه به هوش مصنوعی فرستاده نمی‌شوند.
+      </p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("message");
+    const messages = document.getElementById("messages");
+
+    function addBubble(type, text) {
+      const row = document.createElement("div");
+      row.className = "msg " + type;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+
+      row.appendChild(bubble);
+      messages.appendChild(row);
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      addBubble("user", text);
+      addBubble(
+        "assistant",
+        "این نسخه هنوز به هوش مصنوعی متصل نیست. اتصال پاسخ‌گویی را در مرحلهٔ بعد اضافه می‌کنیم."
+      );
+
+      input.value = "";
+    });
+  </script>
+</body>
+</html>
